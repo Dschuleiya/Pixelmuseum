@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Pixelmuseum</title>
-<meta name="claude:search" content="Werbefreies Pixelbild-Puzzle fürs Handy mit 21 berühmten Gemälden und zehn Spielarten: Ameisen, Sand, Wolle, Mosaik, Bahn, Flüssigfarbe, Diamanten, Tauschkarten, Pfeile und Nonogramm. Man wählt Bild und Spielart, sieht den Fortschritt in Prozent, kann angefangene Bilder weiterspielen, sich Tipps holen und eine knifflige Stufe einschalten. Nach jedem Level gibt es einen Fakt zum Kunstwerk. Museumswand in Dunkelrot mit Goldrahmen, wahlweise Nachtmodus.">
+<meta name="claude:search" content="Werbefreies Pixelbild-Puzzle fürs Handy mit 21 berühmten Gemälden und zehn Spielarten: Ameisen, Sand, Wolle, Mosaik, Bahn, Flüssigfarbe, Diamanten, Tauschkarten, Pfeile und Nonogramm. Man wählt Bild und Spielart, sieht den Fortschritt in Prozent, kann angefangene Bilder weiterspielen, sich Tipps holen und eine knifflige Stufe einschalten. Nach jedem Level gibt es einen Fakt zum Kunstwerk, und man kann die Schwierigkeit bewerten und als Testbericht weitergeben. Museumswand in Dunkelrot mit Goldrahmen, wahlweise Nachtmodus.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Young+Serif&display=swap">
 <style>
@@ -154,9 +154,13 @@ dialog .soft{color:var(--ink)}
 @media(min-width:600px){dialog{margin:auto;border-radius:20px}}
 .zeile{display:flex;align-items:center;justify-content:space-between;gap:12px}.zeile>span{flex:1;font-weight:700;line-height:1.3}.zeile>span small{display:block;font-weight:500;font-size:14px}.zeile .wahl button{padding:8px 13px;font-size:14px}
 #set hr{border:0;border-top:1px solid #3a1a1233;width:100%;margin:2px 0}#set textarea{width:100%;height:84px;font:16px/1.3 ui-monospace,monospace;border:2px solid #3a1a1266;border-radius:10px;padding:8px;background:#fff;color:#2b120b}#sM{font-weight:700}#sM:empty{display:none}
+.stuf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.stuf button{min-height:50px;border-radius:12px;font-weight:800;font-size:19px;color:#2b120b;border:3px solid #0000}.stuf [data-r="1"]{background:#8fc98a}.stuf [data-r="2"]{background:#c3d77c}.stuf [data-r="3"]{background:#f0cf62}.stuf [data-r="4"]{background:#eda25c}.stuf [data-r="5"]{background:#e27d6c}.stuf [aria-pressed=true]{border-color:currentColor;box-shadow:0 0 0 3px #fff}
+.swort{display:flex;justify-content:space-between;font-size:14px;min-height:21px}.swort b{margin:auto;font-size:16px}.bews{display:grid;gap:6px}.bews>b{font-size:16px}
+#test input,#test textarea{width:100%;font:16px/1.4 Figtree,sans-serif;border:2px solid #3a1a1266;border-radius:10px;padding:9px 11px;background:#fff;color:#2b120b}#test textarea{height:76px}#test label{font-weight:700;display:grid;gap:4px}#test summary{font-weight:700;padding:10px 0;cursor:pointer}#tV{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.45;margin:0;font-family:inherit;user-select:text;-webkit-user-select:text}#tM{font-weight:700}#tM:empty{display:none}#sB{width:100%}
 #fakt ol{margin:0;padding-left:22px;display:grid;gap:9px}dialog .soft:disabled{opacity:.5}
 </style>
 <dialog id="win"><div><h2 id="wT"></h2><b id="wA"></b><img id="own" alt="Dein Originalbild" hidden><p id="wG" hidden>Du hast jedes Bild in jeder Spielart geschafft! Der Rundgang geht jetzt einfach von vorn los.</p><p id="wF"></p><p id="wI"></p><small id="wM"></small><a id="wL" target="_blank" rel="noopener">Original auf Wikipedia ansehen</a>
+ <div class="bews" id="wB"><b>Wie schwer war das Level?</b><div id="wS"></div></div>
  <div class="two"><button class="soft" id="wH">Galerie</button><button class="main" id="wN">Nächstes Level</button></div></div></dialog>
 <dialog id="set"><div><h2 id="sT">Einstellungen</h2>
  <div class="two" id="sG"><button class="soft" id="new">Von vorn beginnen</button><button class="soft" id="how">So geht’s</button></div>
@@ -164,13 +168,22 @@ dialog .soft{color:var(--ink)}
  <div class="zeile"><span>Tempo</span><div class="wahl" data-k="spd"><button data-v="1">1×</button><button data-v="2">2×</button></div></div>
  <div class="zeile"><span>Nachtmodus<small>Abends: 20 bis 7 Uhr</small></span><div class="wahl" data-k="nacht"><button data-v="">Aus</button><button data-v="1">An</button><button data-v="2">Abends</button></div></div>
  <div class="zeile"><span>Zeichen<small>Auf Farben, die sich ähneln</small></span><div class="wahl" data-k="sym"><button data-v="">Aus</button><button data-v="1">An</button></div></div>
- <div id="sS" style="display:grid;gap:10px"><hr><h2 style="font-size:20px">Sichern und Laden</h2>
+ <div class="zeile"><span>Nach Schwierigkeit fragen<small>Für den Testbericht</small></span><div class="wahl" data-k="frag"><button data-v="1">Nein</button><button data-v="">Ja</button></div></div>
+ <div id="sS" style="display:grid;gap:10px"><button class="soft" id="sB">Testbericht ansehen und verschicken</button><hr><h2 style="font-size:20px">Sichern und Laden</h2>
  <div class="two"><button class="soft" id="sC">Code kopieren</button><button class="soft" id="sD">Als Datei sichern</button></div>
  <textarea id="sX" aria-label="Sicherungscode" placeholder="Code hier einfügen" spellcheck="false" autocomplete="off"></textarea>
  <div class="two"><button class="soft" id="sL">Code laden</button><label class="btn soft">Datei laden<input type="file" id="sF" accept=".txt,text/plain"></label></div>
  <p id="sM" role="status"></p></div>
  <button class="main" id="sZ">Fertig</button></div></dialog>
 <dialog id="fakt"><div><h2 id="fT"></h2><b id="fA"></b><ol id="fL"></ol><a id="fO" target="_blank" rel="noopener">Original auf Wikipedia ansehen</a><button class="main" id="fZ">Schließen</button></div></dialog>
+<dialog id="bew"><div><h2>Wie schwer war es bis hier?</h2><p id="bT"></p><div class="bews" id="bS"></div><button class="soft" id="bZ">Überspringen</button></div></dialog>
+<dialog id="test"><div><h2>Testbericht</h2><p id="tI"></p>
+ <label>Dein Name (freiwillig)<input id="tN" maxlength="40" autocomplete="off"></label>
+ <label>Was ist dir aufgefallen?<textarea id="tK" maxlength="1500" placeholder="Zum Beispiel: Welches Bild war zu schwer, und warum?"></textarea></label>
+ <button class="main" id="tX">Verschicken</button><button class="soft" id="tC">Text kopieren</button><p id="tM" role="status"></p>
+ <small>Nichts wird automatisch gesendet. Im Bericht stehen deine Bewertungen, Spielzeit, Züge und Tipps, dazu Datum, Handytyp und Bildschirmgröße.</small>
+ <details id="tD"><summary>Bericht ansehen</summary><pre id="tV"></pre></details>
+ <button class="soft" id="tZ">Schließen</button></div></dialog>
 <dialog id="lose"><div><h2>Festgefahren</h2><p id="lI"></p><div class="two"><button class="soft" id="lN">Neu mischen</button><button class="main" id="lU">Zug zurück</button></div></div></dialog>
 
 <script id="engine">
@@ -643,8 +656,8 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
 // ---- Spiel ----
 let G=null,A=null,run=false,hist=[],V=null,cell=8,ox=0,oy=0,tiles=[],spr=[],T=0,last=0,spd=1,pend=[],ended=false,taps=0;
 const cx=$('fx').getContext('2d'),FX=cx;
-function begin(id,mode,tour=null){const a=art(id);const kn=S.kn?1:undefined,g=Engine.level(a,mode,kn);delete S.gs[sid(id,mode)];open({...g,id,mode,tour,kn});if(G.gl)glasIntro()}
-function open(g){A=fine(art(g.id));if(A&&g.mode==='sand'&&g.cols.length!==A.fine[0].length)return begin(g.id,g.mode,g.tour);if(A)G=dec(g);if(!A){delete S.gs[sid(g.id,g.mode)];save();return home()}spd=+S.spd||1;nacht();
+function begin(id,mode,tour=null){const a=art(id);const kn=S.kn?1:undefined,g=Engine.level(a,mode,kn);delete S.gs[sid(id,mode)];open({...g,id,mode,tour,kn,v:Date.now().toString(36)+(Math.random()*1296|0).toString(36)});if(G.gl)glasIntro()}
+function open(g){A=fine(art(g.id));if(A&&g.mode==='sand'&&g.cols.length!==A.fine[0].length)return begin(g.id,g.mode,g.tour);if(A){G=dec(g);if(!G.v){G.v=Date.now().toString(36)+'x';G.alt=1}uhr=0;finger=performance.now()}if(!A){delete S.gs[sid(g.id,g.mode)];save();return home()}spd=+S.spd||1;nacht();
  if(G.cols&&!G.tot)G.tot=G.cols.length*A.fine.length;$('sc').scrollTop=0;$('sc').classList.toggle('fest',!!(G.th||G.gl||G.st||G.ta||G.pf||G.no));$('more').hidden=true;hist=[];ended=false;pend=[];keep();$('home').hidden=true;$('game').hidden=false;$('stage').className=G.mode==='sand'?'sand':G.st?'dia':G.ta||G.pf?'big':G.no?'nono':'';$('nn').hidden=!G.no;$('game').classList.toggle('oben',!!G.no);$('pic').classList.toggle('rail',G.mode==='bahn');$('hole').style.background=G.mode==='mosaik'?'#a3978b':'';const wo=G.mode==='wool';$('wool').hidden=!wo;$('slots').hidden=$('tray').hidden=wo||!!G.gl||!!G.st||!!(G.ta||G.pf||G.no);$('dia').hidden=!G.st;$('glas').hidden=!G.gl;$('gl').replaceChildren();$('pic').classList.toggle('tap',wo);
  $('ttl').textContent=kurz(G.id);taps=0;
  $('hint').hidden=!!S.seen[G.mode];$('hint').textContent=HILFE[G.mode];
@@ -700,7 +713,7 @@ function ui(){prog();if(G.th){woolUI();return}if(G.gl){glasUI();return}if(G.st){
 const nope=e=>{e.classList.remove('no');void e.offsetWidth;e.classList.add('no')};
 const snap=()=>{hist.push(enc(G));if(hist.length>150)hist.shift()};
 const buzz=n=>{try{navigator.vibrate?.(n)}catch(e){}};
-const commit=()=>{V.chk=0;G.mv=1;V.tip=null;buzz(8);keep();ui();if(++taps===2){S.seen[G.mode]=1;$('hint').hidden=true}if(still)settle()};
+const commit=()=>{V.chk=0;G.mv=1;V.tip=null;zaehl('n');buzz(8);keep();ui();if(++taps===2){S.seen[G.mode]=1;$('hint').hidden=true}if(still)settle()};
 function tap(i){if(ended||!G.tray[i].length)return;
  const free=G.slots.findIndex((b,j)=>!b&&!V.busy[j]);
  if(G.mode==='ant'||G.mode==='mosaik'){
@@ -720,21 +733,21 @@ function ride(b,from){if(G.mode==='bahn'){const n0=b.n,take=Engine.lap(G,A.w,A.h
   const l=V.tr.at(-1);V.tr.push({c:b.c,n:n0,take,k:0,slot,from,t0:T,d:Math.min(-18,l?l.d-66:-18)});return}
  if(Engine.quiet(G))G.q=0;const p=G.belt.at(-1);G.belt.push({c:b.c,n:b.n,n0:b.n,x:Math.min(-9,p?p.x-15:-9),from,t0:T})}
 function settle(){while(V.sand&&!Engine.quiet(G))sandTick();reset();check()}
-$('undo').onclick=back;function back(){if(!hist.length||ended)return;G=dec(hist.pop());keep();reset()}
+$('undo').onclick=back;function back(){if(!hist.length||ended)return;G=dec(hist.pop());zaehl('u');keep();reset()}
 const say=t=>note(t);
-$('new').onclick=()=>{$('set').close();begin(G.id,G.mode,G.tour)};$('how').onclick=()=>{$('set').close();$('hint').textContent=HILFE[G.mode];clearTimeout(noteT);$('hint').hidden=false};
-$('hint').onclick=()=>{$('hint').hidden=true;S.seen[G.mode]=1;save()};$('back').onclick=()=>{if(!ended)keep();home()};addEventListener('pagehide',()=>{if(run&&!ended)keep()});
+$('new').onclick=()=>{$('set').close();neuMischen()};$('how').onclick=()=>{$('set').close();$('hint').textContent=HILFE[G.mode];clearTimeout(noteT);$('hint').hidden=false};
+$('hint').onclick=()=>{$('hint').hidden=true;S.seen[G.mode]=1;save()};$('back').onclick=()=>{if(ended)return home();keep();fragen(home)};addEventListener('pagehide',()=>{if(run&&!ended){zaehl();keep()}});
 const idle=()=>!neuBusy()&&!diaBusy()&&!V.jb?.length&&!V.tr.length&&!V.st.length&&!V.cu.length&&!V.fly2.length&&!V.jobs.length&&(!V.sp||(!V.rol.length&&V.sp.every(p=>!p||(!p.nx.length&&p.u>=1&&!p.out))))&&!V.ants.length&&!V.busy.some(v=>v)&&!V.fly.length&&(!V.sand||(Engine.quiet(G)&&!V.act.size));
 function check(){if(ended||!idle())return;
- if(Engine.empty(G)){ended=true;const d=S.done[G.id]=S.done[G.id]||{};d[G.mode]=Math.max(d[G.mode]||0,G.kn?2:1);delete S.gs[sid(G.id,G.mode)];save();V.back={t:T,o:Array.from({length:V.sand?A.w*A.h*9:A.w*A.h},()=>Math.random())};setTimeout(won,still?0:2600)}
- else if(Engine.stuck(G,A)&&!$('lose').open){$('lI').textContent=G.mode==='glas'?'Von hier aus gehen die Farben nicht mehr auf. Geh ein paar Züge zurück.':G.mode==='mosaik'?'Alle Plätze sind belegt, und kein Stein findet Halt.':G.mode==='bahn'?'Alle Gleise sind belegt, und kein Zug kommt mehr an seine Farbe.':G.mode==='wool'?'Die Ablage ist voll, und kein loser Faden passt zu einem der drei Knäuel.':G.mode==='ant'?'Alle Plätze sind belegt und keine Ameise kommt mehr an ihre Farbe.':'Alle Plätze sind belegt und kein Eimer findet unten noch seine Farbe.';$('lose').showModal(),$('lU').focus()}}
+ if(Engine.empty(G)){zaehl();ended=true;const te=eintrag();if(te){te.e='f';te.p=100}const d=S.done[G.id]=S.done[G.id]||{};d[G.mode]=Math.max(d[G.mode]||0,G.kn?2:1);delete S.gs[sid(G.id,G.mode)];save();V.back={t:T,o:Array.from({length:V.sand?A.w*A.h*9:A.w*A.h},()=>Math.random())};setTimeout(won,still?0:2600)}
+ else if(Engine.stuck(G,A)&&!$('lose').open){$('lI').textContent=G.mode==='glas'?'Von hier aus gehen die Farben nicht mehr auf. Geh ein paar Züge zurück.':G.mode==='mosaik'?'Alle Plätze sind belegt, und kein Stein findet Halt.':G.mode==='bahn'?'Alle Gleise sind belegt, und kein Zug kommt mehr an seine Farbe.':G.mode==='wool'?'Die Ablage ist voll, und kein loser Faden passt zu einem der drei Knäuel.':G.mode==='ant'?'Alle Plätze sind belegt und keine Ameise kommt mehr an ihre Farbe.':'Alle Plätze sind belegt und kein Eimer findet unten noch seine Farbe.';zaehl('s');save();$('lose').showModal(),$('lU').focus()}}
 function won(){if($('game').hidden||!ended)return;const i=INFO[G.id];$('wT').textContent=i.t;$('wA').textContent=i.a;const nf=i.i.length,k=(S.fk[G.id]||0)%nf;$('wI').textContent=i.i[k];$('wM').textContent=i.f;$('wM').hidden=!i.f;$('wF').hidden=nf<2;
  $('wF').replaceChildren(document.createTextNode('Fakt '+(k+1)+' von '+nf),...i.i.map((_,q)=>{const e=document.createElement('i');if(q<Math.max(k+1,S.fk[G.id]||0))e.className='on';return e}));S.fk[G.id]=(S.fk[G.id]||0)+1;save();$('wL').hidden=!i.l;$('wL').textContent=i.lt||'Original auf Wikipedia ansehen';if(i.l)$('wL').href=i.l;
  $('wG').hidden=!(G.tour!=null&&ART.every(a=>MODES.every(m=>S.done[a.id]?.[m[0]])));
- $('own').hidden=!(G.id==='own'&&ownUrl);if(!$('own').hidden)$('own').src=ownUrl;$('wN').textContent=G.tour!=null?'Weiter im Rundgang':G.id==='own'?'Nochmal':'Nächstes Level';$('win').showModal();$('wN').focus()}
+ $('own').hidden=!(G.id==='own'&&ownUrl);if(!$('own').hidden)$('own').src=ownUrl;$('wN').textContent=G.tour!=null?'Weiter im Rundgang':G.id==='own'?'Nochmal':'Nächstes Level';const te=eintrag();$('wB').hidden=!te||!!S.frag;if(te)stufen($('wS'),te);$('win').showModal();$('win').scrollTop=0;$('wN').focus({preventScroll:true})}
 $('wN').onclick=()=>{$('win').close();if(G.tour!=null){tourGo(G.tour+1)}else if(G.id==='own')begin('own',G.mode);else{S.cur=(ART.findIndex(a=>a.id===G.id)+1)%ART.length;play(ART[S.cur].id,G.mode)}};
 $('wH').onclick=()=>{$('win').close();home()};$('win').oncancel=()=>home();
-$('lU').onclick=()=>{$('lose').close();back()};$('lN').onclick=()=>{$('lose').close();begin(G.id,G.mode,G.tour)};$('lose').oncancel=()=>back();
+$('lU').onclick=()=>{$('lose').close();back()};$('lN').onclick=()=>{$('lose').close();neuMischen()};$('lose').oncancel=()=>back();
 
 // ---- Animation ----
 const P=(x,y)=>[ox+(x+.5)*cell,oy+(y+.5)*cell];
@@ -1077,7 +1090,7 @@ function grains(){const W=A.w*3,H=A.h*3;if(!sc||sc.width!==W||sc.height!==H){sc=
  if(V.back){const u=(T-V.back.t)/1.1;V.back.o.forEach((o,i)=>{if(o<u){const x=i%W,y=(i/W)|0;put(x,y,+A.fine[y][x],((i*7919)%31)-15)}})}
  else G.cols.forEach((c,x)=>{const y=V.ys[x],s=V.sh[x];for(let k=0;k<c.length;k++)put(x,H-1-y[k],c[k],s[k])});
  sg.putImageData(si,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(sc,ox,oy,A.w*cell,A.h*cell);cx.imageSmoothingEnabled=true}
-function loop(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000)*spd;last=t;step(dt);draw();requestAnimationFrame(loop)}
+function loop(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000)*spd;ticken(t-last);last=t;step(dt);draw();requestAnimationFrame(loop)}
 
 // ==== Tauschkarten ====
 let ganz=null;const bild=()=>{const k=G.id+A.fine.length;if(!ganz||ganz.k!==k||ganz.a!==A){const c=document.createElement('canvas');paint(c,A);ganz={k,a:A,c}}return ganz.c};
@@ -1158,7 +1171,7 @@ $('stage').addEventListener('pointerup',e=>{if(!V||!V.dg||!neuAn(e)||e.pointerId
  if(V.sel<0)V.sel=d.p;else if(Engine.karten(s,V.sel).includes(d.p))V.sel=-1;else{const p=V.sel;V.sel=-1;if(!taZug(p,d.p)){nope($('pic'))}}buzz(5)});
 // ==== Tipp ====
 $('tip').onclick=()=>tipp();
-function tipp(){if(ended||!G)return;if(!idle()){note('Einen Moment, da bewegt sich noch etwas.');return}const eng=()=>note('Von hier wird es eng. Geh lieber ein, zwei Züge zurück.'),an=e=>{if(!e)return;e.classList.remove('tip');void e.offsetWidth;e.classList.add('tip');setTimeout(()=>e.classList.remove('tip'),2900)};
+function tipp(){if(ended||!G)return;if(idle()){zaehl('h')}if(!idle()){note('Einen Moment, da bewegt sich noch etwas.');return}const eng=()=>note('Von hier wird es eng. Geh lieber ein, zwei Züge zurück.'),an=e=>{if(!e)return;e.classList.remove('tip');void e.offsetWidth;e.classList.add('tip');setTimeout(()=>e.classList.remove('tip'),2900)};
  if(G.ta){const t=Engine.tippTausch(G.ta);if(t){V.sel=-1;V.tip={...t,t:T};note('Die gelb umrandeten Karten gehören so, dass eine davon ins gelbe Feld kommt.')}return t}
  if(G.pf){const l=G.pf.sn.map((a,i)=>i).filter(i=>G.pf.sn[i].on&&!Engine.sperre(G.pf,i)),i=l[Math.random()*l.length|0];V.tip={i,t:T};note('Der leuchtende Pfeil hat freie Bahn.');return{i}}
  if(G.no){const p=pan(),h=V.nh[V.nk],f=p.u.findIndex((u,i)=>u===1&&!p.s[i]||u===2&&p.s[i]);if(f>=0){V.tip={no:1,v:0,i:-1,l:[f],t:T};note('Dieses Kästchen stimmt noch nicht.');return{f,w:p.s[f]?1:2}}
@@ -1186,13 +1199,49 @@ async function laden(t){t=t.replace(/\s/g,'');const m=/^PM([12]):(.+)$/.exec(t);
  const ids=new Set([...ART.map(a=>a.id),'own']),ms=new Set(MODES.map(m=>m[0]));const eig=!S.own&&N.own&&Array.isArray(N.own.rows)&&Array.isArray(N.own.pal)&&N.own.pal.every(c=>/^#[0-9a-f]{6}$/i.test(c));if(eig)S.own=N.own;
  for(const id in N.done)if(ids.has(id)&&(id!=='own'||eig))for(const k in N.done[id])if(ms.has(k))(S.done[id]??={})[k]=Math.max(S.done[id][k]||0,+N.done[id][k]||0);
  for(const id in N.fk||{})if(ids.has(id))S.fk[id]=Math.max(S.fk[id]||0,+N.fk[id]||0);for(const k in N.seen||{})if(ms.has(k))S.seen[k]=1;S.tn=Math.max(S.tn||0,+N.tn||0);
- for(const k in N.gs||{}){const[id,mo]=k.split('|'),g=N.gs[k];if(ids.has(id)&&ms.has(mo)&&(id!=='own'||eig)&&g&&g.g&&g.g.id===id&&g.g.mode===mo&&(!S.gs[k]||S.gs[k].t<g.t))S.gs[k]={g:g.g,p:+g.p||0,t:+g.t||0}}save()}
+ for(const k in N.gs||{}){const[id,mo]=k.split('|'),g=N.gs[k];if(ids.has(id)&&ms.has(mo)&&(id!=='own'||eig)&&g&&g.g&&g.g.id===id&&g.g.mode===mo&&(!S.gs[k]||S.gs[k].t<g.t))S.gs[k]={g:g.g,p:+g.p||0,t:+g.t||0}}
+ for(const a of Array.isArray(N.tb)?N.tb.slice(-400):[]){if(!a||typeof a.v!=='string'||!ids.has(a.i)||!ms.has(a.m)||!'foa'.includes(a.e))continue;const c={v:a.v.slice(0,20),i:a.i,m:a.m,e:a.e};for(const k of['k','p','r','z','n','u','h','s','t','w','x'])c[k]=+a[k]||0;c.r=Math.max(0,Math.min(5,Math.round(c.r)));const j=tb().findIndex(b=>b.v===c.v);if(j<0)S.tb.push(c);else if(S.tb[j].t<c.t)S.tb[j]={...c,r:c.r||S.tb[j].r}}
+ if(S.tb)S.tb.sort((a,b)=>a.t-b.t).splice(0,Math.max(0,S.tb.length-400));if(!S.wer&&typeof N.wer==='string')S.wer=N.wer.slice(0,40);if(!S.wort&&typeof N.wort==='string')S.wort=N.wort.slice(0,1500);save()}
 $('sC').onclick=async()=>{const t=await packen();try{await navigator.clipboard.writeText(t);$('sM').textContent='Code kopiert. Füg ihn auf dem anderen Gerät hier ein.'}catch(e){$('sX').value=t;$('sX').select();$('sM').textContent='Hier ist dein Code. Bitte markieren und kopieren.'}};
 $('sD').onclick=async()=>{const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([await packen()],{type:'text/plain'}));a.download='Pixelmuseum-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$('sM').textContent='Datei gesichert.'};
 const holen=async t=>{try{await laden(t);home();setUI();$('sX').value='';$('sM').textContent='Geladen. Dein bisheriger Fortschritt hier ist auch noch da.'}catch(e){$('sM').textContent='Das ist kein vollständiger Pixelmuseum-Code. Es wurde nichts geändert.'}};
 $('sL').onclick=()=>holen($('sX').value);$('sF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)holen(await f.text())};
 
-window.__t={play,home,tipp,save,get S(){return S},set S(v){S=v;mig()},laden,packen,tapGlas,diaTap,dPlace,dStore,dSel,dSlot,get cell(){return cell},openG:open,pull:i=>draw1(i),P,A:()=>A,get G(){return G},get V(){return V},tap,again,begin,step,idle};
+// ==== Testbericht: je Versuch ein Eintrag, dazu die Bewertung ====
+// {v:Nummer des Versuchs, i:Bild, m:Spielart, k:knifflig, e:'f' fertig|'o' offen|'a' abgebrochen, p:Prozent, r:1-5, z:Sekunden, n:Zuege, u:Zurueck, h:Tipps, s:festgefahren, t:Zeit, w:schon gefragt, x:vor 2.1 begonnen}
+const VER='2.1',STUFE=['','Sehr leicht','Leicht','Mittel','Schwierig','Sehr schwierig'];
+const tb=()=>S.tb||(S.tb=[]),eintrag=neu=>{if(!G||!G.v)return null;let a=tb().findLast(a=>a.v===G.v);if(!a&&neu){a={v:G.v,i:G.id,m:G.mode,k:G.kn?1:0,e:'o',p:0,r:0,z:0,n:0,u:0,h:0,s:0,t:Date.now()};if(G.alt)a.x=1;tb().push(a);while(S.tb.length>400){const k=S.tb.findIndex(a=>!a.r);S.tb.splice(k<0?0:k,1)}}return a};
+let uhr=0,finger=0;addEventListener('pointerdown',()=>finger=performance.now(),true);
+// Nur echte Spielzeit zaehlen: nicht im Hintergrund, nicht wenn das Handy eine Minute unberuehrt liegt
+const ticken=ms=>{if(!ended&&ms>0&&performance.now()-finger<6e4&&!document.querySelector('dialog[open]'))uhr+=Math.min(1000,ms)};
+function zaehl(f){const a=eintrag(f==='n'||f==='h');if(!a)return;if(f)a[f]++;a.z+=Math.round(uhr/100)/10;uhr=0;a.p=proz(G);a.t=Date.now()}
+// Fuenf Knoepfe. dann() laeuft nach der Wahl
+function stufen(el,a,dann){const w=document.createElement('div');w.className='stuf';w.setAttribute('role','group');w.setAttribute('aria-label','Schwierigkeit');const t=document.createElement('p');t.className='swort';t.setAttribute('role','status');
+ const zeig=()=>{[...w.children].forEach((b,i)=>b.setAttribute('aria-pressed',a.r===i+1));t.replaceChildren();if(a.r){const b=document.createElement('b');b.textContent=STUFE[a.r];t.append(b)}else{const l=document.createElement('span'),r=document.createElement('span');l.textContent=STUFE[1];r.textContent=STUFE[5];t.append(l,r)}};
+ for(let i=1;i<6;i++){const b=document.createElement('button');b.textContent=i;b.dataset.r=i;b.setAttribute('aria-label',STUFE[i]);b.onclick=()=>{a.r=i;save();zeig();buzz(8);dann&&dann()};w.append(b)}zeig();el.replaceChildren(w,t)}
+let danach=null;
+// Beim Verlassen oder Neumischen fragen: einmal je Versuch und erst, wenn wirklich gespielt wurde
+function fragen(f){zaehl();const a=eintrag();if(!a||S.frag||a.r||a.w||a.n<3||a.e==='f'){save();return f()}a.w=1;save();danach=f;$('bT').textContent=kurz(a.i)+' · '+mName(a.m)+(a.k?' ★':'')+' · '+a.p+' % geschafft';stufen($('bS'),a,()=>setTimeout(()=>$('bew').close(),450));$('bew').showModal();$('bZ').focus()}
+$('bZ').onclick=()=>$('bew').close();$('bew').addEventListener('click',e=>{if(e.target===$('bew'))$('bew').close()});
+$('bew').addEventListener('close',()=>{const f=danach;danach=null;f&&f()});
+const neuMischen=()=>fragen(()=>{const a=eintrag();if(a&&a.e==='o')a.e='a';begin(G.id,G.mode,G.tour)});
+const dauer=z=>{z=Math.round(z);return Math.floor(z/60)+':'+String(z%60).padStart(2,'0')},komma=x=>x.toFixed(1).replace('.',',');
+function bericht(){const l=tb().filter(a=>INFO[a.i]&&MODES.some(m=>m[0]===a.m)),b=l.filter(a=>a.r),D=new Date(),o=[],ua=navigator.userAgent,sy=/Android/.test(ua)?'Android':/iPhone|iPad/.test(ua)?'iPhone oder iPad':'Computer';
+ const nach=(f,n)=>{const m={};for(const a of b)(m[f(a)]??=[]).push(a.r);return Object.entries(m).map(([k,r])=>[n(k),r.reduce((x,y)=>x+y,0)/r.length,r.length]).sort((x,y)=>y[1]-x[1]||y[2]-x[2]).map(([n,d,c])=>komma(d)+'  '+n+' ('+c+'×)')};
+ o.push('PIXELMUSEUM '+VER+' – TESTBERICHT',(S.wer?'Von: '+S.wer+' · ':'')+D.toLocaleDateString('de-DE')+' · '+sy+', '+innerWidth+' × '+innerHeight,'Skala: 1 sehr leicht, 2 leicht, 3 mittel, 4 schwierig, 5 sehr schwierig');
+ if(S.wort)o.push('','ANMERKUNG',S.wort);
+ if(b.length)o.push('','SCHWIERIGKEIT JE BILD',...nach(a=>a.i,kurz),'','SCHWIERIGKEIT JE SPIELART',...nach(a=>a.m+(a.k?'*':''),k=>mName(k.replace('*',''))+(k.endsWith('*')?' ★ knifflig':'')));
+ const z=a=>(a.r?a.r:'–')+'  '+kurz(a.i)+' · '+mName(a.m)+(a.k?' ★ knifflig':'')+' · '+(a.e==='f'?'geschafft':(a.e==='a'?'abgebrochen bei ':'offen bei ')+a.p+' %')+' · '+dauer(a.z)+' Min.'+(a.x?' (schon vorher begonnen)':'')+' · '+a.n+(a.n===1?' Zug':' Züge')+(a.u?' · '+a.u+'× zurück':'')+(a.h?' · '+a.h+(a.h===1?' Tipp':' Tipps'):'')+(a.s?' · '+a.s+'× festgefahren':'');
+ if(b.length)o.push('','ALLE BEWERTETEN LEVEL',...b.map(z));const u=l.filter(a=>!a.r&&a.n>2);if(u.length)o.push('','OHNE BEWERTUNG',...u.map(z));return o.join('\n')}
+const teilbar=()=>!!navigator.share&&window.self===window.top;
+const berichtUI=()=>{const n=tb().filter(a=>a.r).length;$('tI').textContent=n?n+(n===1?' Level ist':' Level sind')+' bewertet.':'Noch ist nichts bewertet. Nach jedem Level wirst du gefragt, wie schwer es war.';$('tV').textContent=bericht();$('tX').hidden=!teilbar()};
+$('sB').onclick=()=>{$('set').close();$('tN').value=S.wer||'';$('tK').value=S.wort||'';$('tM').textContent='';berichtUI();$('test').showModal();$('test').scrollTop=0;$('tZ').focus({preventScroll:true})};
+$('tN').oninput=()=>{S.wer=$('tN').value.trim().slice(0,40);save();berichtUI()};$('tK').oninput=()=>{S.wort=$('tK').value.trim().slice(0,1500);save();berichtUI()};
+const kopier=async()=>{try{await navigator.clipboard.writeText(bericht());$('tM').textContent='Kopiert. Füg den Bericht jetzt in eine Nachricht ein.'}catch(e){$('tD').open=true;const r=document.createRange();r.selectNodeContents($('tV'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('tM').textContent='Der Text ist markiert. Bitte von Hand kopieren.'}};
+$('tC').onclick=kopier;$('tX').onclick=async()=>{try{await navigator.share({title:'Pixelmuseum Testbericht',text:bericht()})}catch(e){if(e.name!=='AbortError')kopier()}};
+$('tZ').onclick=()=>$('test').close();
+
+window.__t={bericht,fragen,eintrag,play,home,tipp,save,get S(){return S},set S(v){S=v;mig()},laden,packen,tapGlas,diaTap,dPlace,dStore,dSel,dSlot,get cell(){return cell},openG:open,pull:i=>draw1(i),P,A:()=>A,get G(){return G},get V(){return V},tap,again,begin,step,idle};
 
 const boot=d=>{if(d&&d.S){S=d.S;mig()}home();const l=neuste()[0];if(d&&d.on&&l){const[id,m]=l[0].split('|');play(id,m,l[1].g.tour)}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>{if(run&&!ended)keep();return{S,on:!$('game').hidden}});
